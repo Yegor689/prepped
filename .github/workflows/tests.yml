@@ -10,8 +10,10 @@ permissions:
 
 jobs:
   test:
-    runs-on: xcode-27
+    runs-on: macos-15
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app
     steps:
       - uses: actions/checkout@v7
       - name: Build and test in the iOS Simulator
@@ -19,5 +21,5 @@ jobs:
           xcodebuild test \
             -project Prepped.xcodeproj \
             -scheme Prepped \
-            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -destination 'platform=iOS Simulator,OS=26.2,name=iPhone 17' \
             CODE_SIGNING_ALLOWED=NO
