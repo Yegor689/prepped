@@ -16,6 +16,9 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app
     steps:
       - uses: actions/checkout@v7
+      # Started first: on a fresh machine xcodebuild doesn't see the simulators yet.
+      - name: Start the simulator
+        run: xcrun simctl boot "iPhone 17" && xcrun simctl bootstatus "iPhone 17" -b
       - name: Build and test in the iOS Simulator
         run: |
           xcodebuild test \
